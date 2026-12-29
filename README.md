@@ -1,5 +1,8 @@
 # Monochromatic subgraphs in Lean
 
+[![Build and verify](https://github.com/sayan-pq/Coloring_normal/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/sayan-pq/Coloring_normal/actions/workflows/build.yml)
+[![Comparators](https://github.com/sayan-pq/Coloring_normal/actions/workflows/comparators.yml/badge.svg?branch=main)](https://github.com/sayan-pq/Coloring_normal/actions/workflows/comparators.yml)
+
 Lean formalization of the main results of *A fourth moment phenomenon for asymptotic normality
 of monochromatic subgraphs*, by Das, Himwich and Mani. Numbering follows
 [arXiv version 2](https://arxiv.org/html/2205.04285v2).
@@ -57,3 +60,21 @@ The project pins Lean and mathlib to v4.19.0. The full build passed with
 linter warnings. The module contains no `sorry` placeholders, and Lean's
 `#print axioms` reported only `propext`, `Classical.choice`, and
 `Quot.sound` for each of the six declarations above.
+
+
+## Automated verification
+
+Both workflows run on pushes to `main`, pull requests targeting `main`, and manual dispatch.
+
+- **Build and verify** builds the proof module and audits its compiled declarations, including private lemmas, for proof placeholders and safe local axioms.
+- **Comparators** checks all six theorem types against [standalone statements and definitions](Verification/Challenge.lean) that import only mathlib. Lean checks definitional equality, unfolding definitions as needed, and checks each proof's transitive dependencies against the three permitted axioms.
+
+The comparator runs on Lean v4.19.0 using Lean's own tools. The comparison checks agreement with the frozen Lean statements. The challenge file is the place to compare those statements with the paper.
+
+After fetching the mathlib cache, run both checks locally.
+
+```sh
+lake build MonochromaticSubgraphs Verification.Challenge
+lake env lean Verification/Audit.lean
+lake env lean Verification/Compare.lean
+```
