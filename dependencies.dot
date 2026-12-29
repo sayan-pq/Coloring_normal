@@ -1,0 +1,54 @@
+digraph Paper {
+  graph [rankdir=TB, bgcolor="white", pad=0.25, nodesep=0.28,
+         ranksep=0.48, fontname="Helvetica", label="arXiv:2205.04285v2 — proof dependencies",
+         labelloc=t];
+  node [shape=box, style="rounded,filled", fillcolor="#f4f7fa",
+        color="#8394a6", fontname="Helvetica", fontsize=10];
+  edge [color="#667789", arrowsize=0.65];
+
+  model [label="§1.1 · Uniform coloring, copy counts,\nnormalization and join families"];
+  l24 [label="Lemma 2.4\nConditional centering"];
+  l25 [label="Lemma 2.5\nSubset expansion"];
+  p23 [label="Proposition 2.3\nMartingale decomposition"];
+  lattice [label="Lattice walk embedding\nConditional increments and exit-time bounds"];
+  walkclt [label="Fair-walk normal limit\nStopped-walk CDF comparison"];
+  hb [label="Finite-coloring martingale approximation\nHeyde–Brown input in the paper", fillcolor="#dceafb"];
+  l33 [label="Lemma 3.3\nProduct support and bounds"];
+  l34 [label="Lemma 3.4\nVariance and squared weights"];
+  l35 [label="Lemma 3.5\nVertex ordering"];
+  c36 [label="Claim 3.6\nContributions to A"];
+  c37 [label="Claim 3.7\nContributions to B"];
+  l31 [label="Lemma 3.1\nBound on A"];
+  l32 [label="Lemma 3.2\nBound on B"];
+  t14 [label="Theorem 1.4\nJoin-count normal approximation", fillcolor="#dceafb"];
+  l41 [label="Lemma 4.1\nMixed centered moments"];
+  l42 [label="Lemma 4.2\nFactorization at a shared vertex"];
+  p43 [label="Proposition 4.3\nFourth cumulant lower bound"];
+  bridge [label="§4 · Good-join sum controls count\nNormalize using variance comparison"];
+  t15 [label="Theorem 1.5\nFourth-moment error bound", fillcolor="#dceafb"];
+  fhy [label="Bhattacharya–Fang–Yan [7, Cor. A.1]\nWeighted hypergraph inequality", style="rounded,dashed"];
+  t51 [label="Theorem 5.1\nUniform absolute moment bounds", fillcolor="#dceafb"];
+  ui [label="Uniform integrability and\nstandard normal fourth moment", style="rounded,dashed"];
+  t17 [label="Theorem 1.7\nNecessity for c ≥ 2", fillcolor="#dceafb"];
+  sufficient [label="§1.1 · Sufficiency for c ≥ 30", fillcolor="#dceafb"];
+  iff [label="§1.1 · Fourth-moment equivalence for c ≥ 30", fillcolor="#dceafb"];
+
+  model -> {l24 l25 l34 l35 l41 l42 t51};
+  {l24 l25} -> p23;
+  l24 -> l33;
+  p23 -> lattice;
+  {lattice walkclt} -> hb;
+  {p23 hb} -> t14;
+  l33 -> {c36 c37};
+  c36 -> l31;
+  c37 -> l32;
+  {l34 l35} -> {l31 l32};
+  {l31 l32} -> t14;
+  {l41 l42} -> p43;
+  {p43 l41 l34} -> bridge;
+  {bridge t14} -> t15;
+  {l34 fhy} -> t51;
+  {t51 ui} -> t17;
+  t15 -> sufficient;
+  {sufficient t17} -> iff;
+}
